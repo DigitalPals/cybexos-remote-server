@@ -1,0 +1,12 @@
+singleton Theme 1.0 Theme.qml
+singleton RemoteServer 1.0 RemoteServer.qml
+ActionButton 1.0 ActionButton.qml
+BlockMeter 1.0 BlockMeter.qml
+Claim 1.0 Claim.qml
+Dashboard 1.0 Dashboard.qml
+LinkText 1.0 LinkText.qml
+ScrollChrome 1.0 ScrollChrome.qml
+SectionLabel 1.0 SectionLabel.qml
+SetupForm 1.0 SetupForm.qml
+StateLayer 1.0 StateLayer.qml
+Sym 1.0 Sym.qml

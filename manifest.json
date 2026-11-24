@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "digitalpals.remote-server",
+  "name": "Remote Server",
+  "version": "1.0.0",
+  "author": "DigitalPals",
+  "license": "MIT",
+  "description": "Monitor a Linux server's CPU, memory, storage, temperature and network over your own SSH connection, from the menu bar. Nothing is installed on the server.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "activation": "on-demand",
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "Remote Server",
+    "description": "One live reading from a Linux server over SSH, with a dashboard of CPU, memory, storage, temperature and network history.",
+    "category": "System",
+    "defaultSection": "right",
+    "allowMultiple": false,
+    "defaults": {
+      "host": "",
+      "label": "",
+      "metric": "cpu",
+      "mount": "/",
+      "interface": "",
+      "showLabel": true,
+      "pollSecs": 5
+    },
+    "schema": [
+      {
+        "key": "host",
+        "type": "string",
+        "label": "SSH host",
+        "defaultValue": "",
+        "description": "user@hostname or an SSH alias. Uses your SSH config and keys; connect once in a terminal to trust the host key. The server needs Linux and Python 3.9+."
+      },
+      {
+        "key": "label",
+        "type": "string",
+        "label": "Display name",
+        "defaultValue": "",
+        "description": "Shown in the menu bar and the dashboard instead of the host. Up to 40 characters."
+      },
+      {
+        "key": "metric",
+        "type": "enum",
+        "label": "Menu bar statistic",
+        "defaultValue": "cpu",
+        "options": [
+          {
+            "value": "cpu",
+            "label": "CPU utilization"
+          },
+          {
+            "value": "load",
+            "label": "Load average"
+          },
+          {
+            "value": "memory",
+            "label": "Memory used (%)"
+          },
+          {
+            "value": "memoryUsed",
+            "label": "Memory used"
+          },
+          {
+            "value": "memoryFree",
+            "label": "Memory available"
+          },
+          {
+            "value": "disk",
+            "label": "Storage used (%)"
+          },
+          {
+            "value": "diskFree",
+            "label": "Storage free"
+          },
+          {
+            "value": "rx",
+            "label": "Network download"
+          },
+          {
+            "value": "tx",
+            "label": "Network upload"
+          },
+          {
+            "value": "temperature",
+            "label": "Temperature (hottest sensor)"
+          }
+        ]
+      },
+      {
+        "key": "showLabel",
+        "type": "boolean",
+        "label": "Show server name",
+        "defaultValue": true,
+        "description": "Show the display name beside the reading in the menu bar."
+      },
+      {
+        "key": "mount",
+        "type": "string",
+        "label": "Filesystem",
+        "defaultValue": "/",
+        "description": "Mount point used for the menu bar storage statistic."
+      },
+      {
+        "key": "interface",
+        "type": "string",
+        "label": "Network interface",
+        "defaultValue": "",
+        "description": "Leave empty to use the default route. Enter an interface name to pin it."
+      },
+      {
+        "key": "pollSecs",
+        "type": "integer",
+        "label": "Update every (seconds)",
+        "min": 2,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 5,
+        "description": "The open dashboard updates every 2 seconds."
+      }
+    ]
+  }
+}
