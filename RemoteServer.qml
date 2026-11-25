@@ -26,13 +26,19 @@ Singleton {
     readonly property bool widgetOn: widgets > 0
     signal setupRequested()
 
-    function register(widgetSettings, save) {
-        widgets++;
+    // One entry per output's widget: saving goes through a widget that still
+    // exists when another output (and its widget) goes away.
+    property var savers: []
+    function register(owner, widgetSettings, save) {
+        savers = savers.filter(entry => entry.owner !== owner).concat([{ owner: owner, save: save }]);
+        widgets = savers.length;
         settings = widgetSettings || ({});
         saver = save;
     }
-    function unregister() {
-        widgets = Math.max(0, widgets - 1);
+    function unregister(owner) {
+        savers = savers.filter(entry => entry.owner !== owner);
+        widgets = savers.length;
+        saver = savers.length ? savers[savers.length - 1].save : null;
     }
     function setOption(key, value) {
         const changes = {};

@@ -28,8 +28,8 @@ Ui.Panel {
     }
 
     onSettingsChanged: RemoteServer.settings = settings || ({})
-    Component.onCompleted: RemoteServer.register(settings, changes => root.save(changes))
-    Component.onDestruction: RemoteServer.unregister()
+    Component.onCompleted: RemoteServer.register(root, settings, changes => root.save(changes))
+    Component.onDestruction: RemoteServer.unregister(root)
 
     Binding {
         target: Theme

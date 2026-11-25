@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "digitalpals.remote-server",
   "name": "Remote Server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "DigitalPals",
   "license": "MIT",
   "description": "Monitor a Linux server's CPU, memory, storage, temperature and network over your own SSH connection, from the menu bar. Nothing is installed on the server.",

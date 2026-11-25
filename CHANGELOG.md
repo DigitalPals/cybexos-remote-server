@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-11-25
+
+- Saving settings keeps working after a monitor goes away: the shared state
+  kept only the last output's save path, which could be the widget that left.
+
 ## 1.0.0 — 2026-11-24
 
 - First release as a plugin, moved out of Cybex OS, where it was the built-in

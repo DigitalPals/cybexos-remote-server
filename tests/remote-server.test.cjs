@@ -167,3 +167,16 @@ test("history keeps the hottest reading for the temperature chart", () => {
     assert.equal(point.temperature, 54);
     assert.equal(point.cpu, 25);
 });
+
+const ROOT = path.join(__dirname, "..");
+
+test("saving goes through a widget that still exists after another output goes away", () => {
+    // The shared state keeps one save path per output's widget, not the last
+    // one registered: unplugging a monitor must not strand the others.
+    const qml = fs.readFileSync(path.join(ROOT, "RemoteServer.qml"), "utf8");
+    assert.match(qml, /function register\(owner, widgetSettings, save\)/);
+    assert.match(qml, /function unregister\(owner\)[\s\S]*?saver = savers\.length \? savers\[savers\.length - 1\]\.save : null;/);
+    const widget = fs.readFileSync(path.join(ROOT, "Widget.qml"), "utf8");
+    assert.match(widget, /RemoteServer\.register\(root, settings,/);
+    assert.match(widget, /RemoteServer\.unregister\(root\)/);
+});
